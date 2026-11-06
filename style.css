@@ -1,0 +1,528 @@
+/*
+ * Lesson Generator - style.css (the design)
+ * How the toolbar, settings panel, A4 pages, floating objects and the printout look.
+ * The look of the sheets themselves (fonts, sizes) is also kept in script.js (PCSS),
+ * because the same rules are reused when exporting to Word.
+ */
+
+:root {
+  --ink: #1d2a33;
+  --acc: #0b6e69;
+  --line: #c9d1d6
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: #e6e9ec;
+  color: var(--ink);
+  font: 14px/1.4 system-ui,sans-serif
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer
+}
+
+button:hover {
+  border-color: var(--acc);
+  color: var(--acc)
+}
+
+button.main {
+  background: var(--acc);
+  color: #fff;
+  border-color: var(--acc)
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--acc)
+}
+
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center
+}
+
+#st {
+  color: #9a3412;
+  font-size: 13px
+}
+
+.gap {
+  flex: 1
+}
+
+#set {
+  display: none;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  gap: 10px 20px;
+  flex-wrap: wrap
+}
+
+#set.on {
+  display: flex
+}
+
+#set label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 3px
+}
+
+#set input,
+#set textarea {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px
+}
+
+#set .tn {
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: wrap
+}
+
+#set .tn label {
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px
+}
+
+.page {
+  width: 794px;
+  max-width: 100%;
+  margin: 16px auto
+}
+
+.sp {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  padding: 40px 76px 68px;
+  margin: 0 auto 16px;
+  background: #fff;
+  box-shadow: 0 1px 8px #0003;
+  overflow: hidden
+}
+
+.nb .sp {
+  margin: 0 auto;
+  box-shadow: none
+}
+
+.fd {
+  position: absolute;
+  right: 76px;
+  bottom: 28px;
+  font-size: 8pt
+}
+
+.fn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  text-align: center;
+  font-size: 9pt
+}
+
+.sp {
+  z-index: 0
+}
+
+.cl {
+  position: absolute;
+  line-height: 1;
+  pointer-events: none;
+  z-index: -1;
+  transform-origin: center;
+  white-space: nowrap
+}
+
+body.ce .cl {
+  z-index: 6;
+  pointer-events: auto;
+  cursor: move;
+  outline: 1px dashed #0b6e69
+}
+
+body.ce .cl.sel {
+  outline: 2px solid #0b6e69
+}
+
+.ca {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  z-index: 3
+}
+
+.it:hover .ca {
+  display: block
+}
+
+.ca select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff
+}
+
+.hf .ci,
+.fl .ci {
+  left: auto;
+  right: 4px;
+  top: -2px;
+  padding: 0;
+  background: #fffc
+}
+
+.tm {
+  position: absolute;
+  left: 2px;
+  top: -12px;
+  width: 58px;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fffd;
+  z-index: 4;
+  padding: 0 3px
+}
+
+.ex {
+  position: relative
+}
+
+.cx {
+  position: absolute;
+  right: -46px;
+  top: -3px;
+  margin: 0
+}
+
+.ci .ic {
+  padding: 0 3px
+}
+
+.ob {
+  position: absolute;
+  z-index: 5;
+  line-height: 1.2;
+  white-space: pre-wrap;
+  max-width: 320px;
+  transform-origin: center
+}
+
+body.ce .ob {
+  cursor: move;
+  outline: 1px dashed #0b6e69
+}
+
+body.ce .ob.sel {
+  outline: 2px solid #0b6e69
+}
+
+body.ce .ob span {
+  pointer-events: none
+}
+
+.bad {
+  text-decoration: underline wavy #d93025;
+  text-underline-offset: 2px;
+  cursor: pointer
+}
+
+.pc {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  font-size: 11px;
+  padding: 0 6px;
+  opacity: .55
+}
+
+.pc:hover {
+  opacity: 1
+}
+
+.ob.ar {
+  transform-origin: 0 50%
+}
+
+.rh,
+.ah {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0b6e69;
+  color: #fff;
+  font: 11px/16px system-ui;
+  text-align: center;
+  cursor: grab;
+  font-style: normal;
+  pointer-events: auto;
+  z-index: 9
+}
+
+.rh {
+  top: -26px;
+  left: calc(50% - 8px)
+}
+
+.ah {
+  right: -8px;
+  top: calc(50% - 8px)
+}
+
+.dd {
+  position: relative;
+  display: inline-block
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 2px 8px #0003;
+  flex-direction: column;
+  min-width: 190px
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  width: 100%
+}
+
+.menu button:hover {
+  background: #eaf4f3
+}
+
+.menu svg {
+  flex: none
+}
+
+button.on {
+  background: #ffe066;
+  border-color: #b58900;
+  color: var(--ink)
+}
+
+#cb {
+  gap: 4px
+}
+
+#set #tn {
+  align-self: flex-start;
+  align-content: start;
+  display: grid;
+  grid-template-rows: repeat(4,auto);
+  grid-auto-flow: column;
+  gap: 4px 28px
+}
+
+.opt {
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 13px
+}
+
+.opt label,
+#bar label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 13px
+}
+
+#bar select {
+  font-size: 13px
+}
+
+#meas {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 642px;
+  visibility: hidden
+}
+
+.it {
+  position: relative
+}
+
+.ci {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  display: none;
+  gap: 2px;
+  padding-left: 8px
+}
+
+.it:hover .ci {
+  display: flex
+}
+
+.cr {
+  display: none;
+  margin-left: 4px
+}
+
+.rw:hover .cr {
+  display: inline-flex
+}
+
+.cg {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 10px;
+  vertical-align: middle;
+  font: 400 12px system-ui;
+  opacity: .5
+}
+
+.h:hover .cg {
+  opacity: 1
+}
+
+.ic {
+  padding: 0 6px;
+  line-height: 22px;
+  font-size: 14px
+}
+
+.cg select {
+  padding: 1px 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-width: 150px
+}
+
+[contenteditable]:hover {
+  background: #0b6e6912
+}
+
+[contenteditable]:focus {
+  outline: 2px solid #0b6e6966;
+  outline-offset: 2px
+}
+
+[contenteditable]:empty {
+  display: inline-block;
+  min-width: 3em;
+  border-bottom: 1px dashed #bbb
+}
+
+.np {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px
+}
+
+body.busy {
+  cursor: progress
+}
+
+body.busy .page {
+  opacity: .6
+}
+
+@media print {
+  @page {
+    size:A4;
+    margin:0
+  }
+  body {
+    background: #fff
+  }
+  #bar,
+  #set,
+  .np,
+  .ctl,
+  .ci,
+  .cr,
+  .cg,
+  .ca,
+  .tm,
+  .rh,
+  .ah,
+  #meas,
+  .sp button {
+    display: none!important
+  }
+  .page {
+    width: auto;
+    margin: 0
+  }
+  .sp {
+    width: 210mm;
+    height: 296mm;
+    padding: 11mm 20mm 18mm;
+    margin: 0;
+    box-shadow: none;
+    break-after: page
+  }
+  #tch .sp:last-of-type {
+    break-after: auto
+  }
+  .fd {
+    right: 20mm;
+    bottom: 8mm
+  }
+  .fn {
+    bottom: 8mm
+  }
+  .cl,
+  .ob {
+    outline: 0!important
+  }
+  .bad {
+    text-decoration: none!important
+  }
+  .sp [contenteditable] {
+    background: none!important;
+    outline: 0!important;
+    border: 0!important
+  }
+}
