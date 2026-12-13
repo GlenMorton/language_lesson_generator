@@ -125,7 +125,7 @@ select:focus-visible {
   position: relative;
   width: 794px;
   height: 1123px;
-  padding: 40px 76px 68px;
+  padding: 11mm 20mm 18mm;
   margin: 0 auto 16px;
   background: #fff;
   box-shadow: 0 1px 8px #0003;
@@ -181,7 +181,7 @@ body.ce .cl.sel {
   display: none;
   position: absolute;
   right: 0;
-  bottom: -4px;
+  bottom: -30px;
   z-index: 3
 }
 
@@ -226,7 +226,8 @@ body.ce .cl.sel {
   position: absolute;
   right: -46px;
   top: -3px;
-  margin: 0
+  margin: 0;
+  height: auto
 }
 
 .ci .ic {
@@ -304,6 +305,22 @@ body.ce .ob span {
   top: calc(50% - 8px)
 }
 
+.sh {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  background: #0b6e69;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0b6e69;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  z-index: 9
+}
+
 .dd {
   position: relative;
   display: inline-block
@@ -339,6 +356,258 @@ body.ce .ob span {
 
 .menu svg {
   flex: none
+}
+
+.irr-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 8px 0
+}
+
+.irr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(215px,1fr));
+  gap: 3px 12px;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 6px
+}
+
+#set .irr-grid label,
+#set .irr-top label {
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+  gap: 5px
+}
+
+#irrview {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #e6e9ec;
+  overflow: auto
+}
+
+#irrview.on {
+  display: block
+}
+
+#itBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center
+}
+
+#itBar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px
+}
+
+#itBody {
+  width: 794px;
+  max-width: 100%;
+  margin: 16px auto;
+  background: #fff;
+  padding: 40px 56px;
+  box-shadow: 0 1px 8px #0003;
+  font: 11pt Aptos,Calibri,Arial,sans-serif;
+  color: #1d2a47
+}
+
+#itBody h1 {
+  font-size: 20pt;
+  font-weight: 400;
+  margin: 0 0 8px;
+  border-bottom: 1px solid #d5d9e6;
+  padding-bottom: 6px
+}
+
+#itBody table {
+  width: 100%;
+  border-collapse: collapse
+}
+
+#itBody th {
+  text-align: left;
+  font-weight: 700;
+  background: #e4e8f5;
+  color: #1d2a47;
+  border-top: 2px solid #1d2a47;
+  border-bottom: 2px solid #1d2a47;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: calc(var(--ls,1.5)*4px) 6px
+}
+
+#itBody td {
+  border-bottom: 1px solid #e6e8f0;
+  padding: calc(var(--ls,1.5)*3px) 6px
+}
+
+#itBody .it2 {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start
+}
+
+#itBody .it2 table {
+  flex: 1
+}
+
+#itBody tr {
+  break-inside: avoid
+}
+
+@media print {
+  body.pt>*:not(#irrview) {
+    display: none!important
+  }
+  body.pt #irrview {
+    display: block!important;
+    position: static;
+    background: #fff;
+    overflow: visible
+  }
+  body.pt #itBar {
+    display: none!important
+  }
+  body.pt #itBody {
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+    padding: 12mm 15mm;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone
+  }
+}
+
+.cl.w-front,
+.ob.w-front {
+  z-index: 6
+}
+
+.cl.w-behind,
+.ob.w-behind {
+  z-index: -1
+}
+
+.cl.w-tb,
+.ob.w-tb {
+  position: static;
+  display: block;
+  width: fit-content;
+  margin: 0 0 9px;
+  line-height: 1.2
+}
+
+.cl.w-in,
+.ob.w-in {
+  position: static;
+  display: inline-block;
+  vertical-align: middle
+}
+
+.cl.w-sl,
+.ob.w-sl {
+  position: static;
+  float: left;
+  margin: 0 8px 4px 0
+}
+
+.cl.w-sr,
+.ob.w-sr {
+  position: static;
+  float: right;
+  margin: 0 0 4px 8px
+}
+
+::highlight(ban) {
+  background: #ffcf99
+}
+
+@media print {
+  ::highlight(ban) {
+    background: none
+  }
+}
+
+#itBody .be {
+  border: 1px solid #cfd5e8;
+  background: #f6f8fd;
+  padding: 8px 12px;
+  margin: 6px 0 14px;
+  font-size: 10.5pt;
+  line-height: 1.7
+}
+
+#itBody .be span {
+  display: inline-block;
+  width: 72px;
+  color: #555
+}
+
+.ob.i {
+  font-style: italic
+}
+
+body.hl,
+body.hl [contenteditable] {
+  cursor: var(--hlc,text)
+}
+
+#cmenu {
+  width: 320px;
+  max-height: 360px;
+  overflow: auto
+}
+
+#cmenu .ecat {
+  font-size: 11px;
+  color: #666;
+  margin: 6px 2px 2px
+}
+
+#cmenu .eg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px
+}
+
+#cmenu .eg button {
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent
+}
+
+.cancel {
+  background: #c62828;
+  color: #fff;
+  border-color: #c62828;
+  font-weight: 600
+}
+
+.cancel:hover {
+  background: #a31515;
+  color: #fff;
+  border-color: #a31515
 }
 
 button.on {
@@ -406,7 +675,9 @@ button.on {
 
 .cr {
   display: none;
-  margin-left: 4px
+  margin-left: 4px;
+  height: 0;
+  align-items: center
 }
 
 .rw:hover .cr {
@@ -415,6 +686,8 @@ button.on {
 
 .cg {
   display: inline-flex;
+  align-items: center;
+  height: 0;
   gap: 3px;
   margin-left: 10px;
   vertical-align: middle;
@@ -487,6 +760,7 @@ body.busy .page {
   .tm,
   .rh,
   .ah,
+  .sh,
   #meas,
   .sp button {
     display: none!important
@@ -508,10 +782,10 @@ body.busy .page {
   }
   .fd {
     right: 20mm;
-    bottom: 8mm
+    bottom: calc(296mm - 1095px)
   }
   .fn {
-    bottom: 8mm
+    bottom: calc(296mm - 1095px)
   }
   .cl,
   .ob {
@@ -525,4 +799,45 @@ body.busy .page {
     outline: 0!important;
     border: 0!important
   }
+}
+
+h1 .ic {
+  margin: -8px 4px;
+  vertical-align: middle
+}
+
+.h {
+  position: relative
+}
+.h .cg {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  margin: 0;
+  height: auto;
+  background: #fffe;
+  border-radius: 6px;
+  padding: 0 2px;
+  z-index: 3
+}
+
+#lsmenu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  white-space: nowrap
+}
+#lsmenu small {
+  color: #667;
+  font-size: 11px
+}
+#lsmenu .cur {
+  font-weight: 700
+}
+.lsh {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #556;
+  white-space: normal
 }
